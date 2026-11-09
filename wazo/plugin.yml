@@ -1,14 +1,16 @@
 name: wazo-dird-optimogo
 namespace: optimo
-version: '1.3.0'
+version: '1.4.0'
 plugin_format_version: 2
-display_name: OptimoGo dird lookup + auth IDP + stereo recording + XSI call log and voicemail
+display_name: OptimoGo dird lookup + auth IDP + stereo recording + voicemail retention + XSI call log and voicemail
 description: >
   wazo-dird source backend that resolves caller IDs (reverse) and directory
   searches (forward) against a tenant's OptimoGo JSON endpoint, a wazo-auth IDP
   plugin that authenticates Wazo users via per-user OptimoGo SSO token
   introspection, a wazo-calld plugin that records calls as dual-channel
-  (stereo) audio with each party on a separate channel, and a wazo-phoned plugin
+  (stereo) audio with each party on a separate channel, a second wazo-calld
+  plugin that deletes voicemail messages past a configured age or count so a
+  mailbox never fills up, and a wazo-phoned plugin
   that serves Yealink phones over the BroadWorks XSI interface: their "Network
   CallLog" from wazo-call-logd, so a desk phone shows the user's real
   placed/received/missed calls instead of only its own local list, and their

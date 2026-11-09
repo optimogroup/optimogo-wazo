@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='wazo-dird-optimogo',
-    version='1.3.0',
+    version='1.4.0',
     description='wazo-dird source backend that resolves caller IDs against OptimoGo',
     author='Optimo Group',
     packages=find_packages(exclude=['tests', 'tests.*']),
@@ -12,10 +12,13 @@ setup(
         'wazo_dird_optimogo.ui': ['templates/dird_source/form/*.html'],
     },
     entry_points={
-        # wazo-calld plugin: swap ami.record_start for a dual-channel (stereo)
-        # recorder. See wazo_calld_optimogo/plugin.py.
+        # wazo-calld plugins: swap ami.record_start for a dual-channel (stereo)
+        # recorder (wazo_calld_optimogo/plugin.py), and delete old voicemail
+        # messages on a timer (wazo_calld_optimogo/voicemail_retention_plugin.py).
         'wazo_calld.plugins': [
             'optimogo_stereo_record = wazo_calld_optimogo.plugin:Plugin',
+            'optimogo_voicemail_retention = '
+            'wazo_calld_optimogo.voicemail_retention_plugin:Plugin',
         ],
         # wazo-dird source backend: the lookup logic (server side).
         'wazo_dird.backends': [

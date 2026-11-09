@@ -1,5 +1,17 @@
-# Enable the OptimoGo wazo-calld plugin that makes call recordings dual-channel
-# (stereo: rx=left, tx=right). xivo's config ChainMap deep-merges this drop-in, so
-# the stock calld plugins stay enabled.
+# Enable the OptimoGo wazo-calld plugins. xivo's config ChainMap deep-merges this
+# drop-in, so the stock calld plugins stay enabled.
+#   optimogo_stereo_record: call recordings are dual-channel (rx=left, tx=right).
+#   optimogo_voicemail_retention: old voicemail messages are deleted automatically
+#     so a mailbox never fills up.
 enabled_plugins:
   optimogo_stereo_record: true
+  optimogo_voicemail_retention: true
+
+# Applies to every mailbox on the PBX. A message is deleted once it is older than
+# max_age_days OR is no longer among the newest max_messages of its mailbox (all
+# folders counted together, read or unread). Set a limit to null to turn it off.
+# Keep max_messages below the mailbox's own limit (Asterisk maxmsg, default 100).
+optimogo_voicemail_retention:
+  max_age_days: 90
+  max_messages: 50
+  interval_seconds: 3600
