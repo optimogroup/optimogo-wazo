@@ -138,8 +138,7 @@ def test_bearer_token_set_in_headers():
 
 def test_introspect_posts_to_correct_url():
     """introspect() POSTs to <base_url>/introspect/ — the trailing slash is required
-    because OptimoGo's Django route is slash-terminated with APPEND_SLASH=True, which
-    cannot redirect a POST to the slashed URL without dropping the body."""
+    because the OptimoGo API registers only the slashed route."""
     calls = []
 
     class _RecordingSession:

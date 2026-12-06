@@ -4,7 +4,7 @@ idp_plugins:
   optimogo:
     enabled: true
     priority: 0
-    optimogo_base_url: 'https://CHANGE-ME.optimogo.example'
+    optimogo_base_url: 'https://api.optimogo.com.au'
     tenant_schema: 'CHANGE-ME'
     wazo_tenant_uuid: 'CHANGE-ME'
     auth_bridge_key: 'CHANGE-ME'

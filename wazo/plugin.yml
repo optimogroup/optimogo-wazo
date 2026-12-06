@@ -1,6 +1,6 @@
 name: wazo-dird-optimogo
 namespace: optimo
-version: '1.4.0'
+version: '1.4.1'
 plugin_format_version: 2
 display_name: OptimoGo dird lookup + auth IDP + stereo recording + voicemail retention + XSI call log and voicemail
 description: >

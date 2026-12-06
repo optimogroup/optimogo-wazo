@@ -59,7 +59,7 @@ POST to wazo-dird with the tenant's config and `Wazo-Tenant` header:
     Wazo-Tenant: <tenant-uuid>
     {
       "name": "optimogo",
-      "lookup_url": "https://<optimogo-host>/api/wazo/dird/<tenant_schema>",
+      "lookup_url": "https://api.optimogo.com.au/api/wazo/dird/<tenant_schema>",
       "api_key": "<per-tenant-bearer-key>"
     }
 
